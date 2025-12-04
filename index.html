@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcana Library - Catálogo de Livros</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        
+        /* Melhorias no Hero Section */
+        .hero { 
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white; 
+            padding: 8rem 0; 
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 { 
+            font-size: 3.5rem; 
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+        
+        .hero .lead { 
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .btn-explore {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-explore:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+            color: white;
+        }
+        
+        /* Navbar com tema verde */
+        .navbar-dark {
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%) !important;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #10b981 !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #10b981 !important;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        
+        /* Cards de livros */
+        .book-card { 
+            height: 100%; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            border-radius: 0.75rem;
+            border: none;
+        }
+        
+        .book-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.2);
+        }
+        
+        .card-title { 
+            font-size: 1.25rem; 
+            font-weight: bold; 
+            color: #212529; 
+        }
+        
+        .card-text-author { 
+            color: #10b981; 
+            font-style: italic; 
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .section-padding { 
+            padding: 4rem 0; 
+        }
+        
+        .btn-outline-primary {
+            color: #10b981;
+            border-color: #10b981;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        
+        /* Seções */
+        #catalogo h2, #sobre h2, #contato h2 {
+            color: #1a1a2e;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        #catalogo h2::after, #sobre h2::after, #contato h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .lead {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">📚 Arcana Library</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre Nós</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-sm btn-primary ms-2" href="login.html">Área Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção HOME / HERO -->
+    <div id="home" class="hero">
+        <div class="container">
+            <div class="hero-content text-center">
+                <h1 class="display-4">Descubra o Infinito na Arcana Library</h1>
+                <p class="lead">Sua porta de entrada para um universo de conhecimento e fantasia.</p>
+                <a href="#catalogo" class="btn btn-explore">Explorar Catálogo</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção CATÁLOGO (Exibição dos Livros) -->
+    <section id="catalogo" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5">📖 Nosso Catálogo</h2>
+            <div id="livros-container" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <p id="loading-message" class="text-center col-12"><i class="fas fa-spinner fa-spin"></i> Carregando livros...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção SOBRE NÓS -->
+    <section id="sobre" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">🤝 Nossa Missão</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <p class="lead">A Arcana Library nasceu com a missão de democratizar o acesso à literatura.</p>
+                    <p>Acreditamos que todo livro guarda um tesouro, e nosso objetivo é conectar leitores e histórias de forma simples e intuitiva. Desde clássicos atemporais até lançamentos contemporâneos, nosso catálogo é cuidadosamente selecionado para enriquecer sua jornada de leitura. Somos uma biblioteca moderna, focada na curadoria e na facilidade de acesso.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="imagens/download.jpeg" class="img-fluid rounded shadow" alt="Imagem institucional da biblioteca">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção CONTATO -->
+    <section id="contato" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5">📧 Fale Conosco</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="nome" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem</label>
+                            <textarea class="form-control" id="mensagem" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Arcana Library. Projeto de Desenvolvimento Web.</p>
+            <p class="small">Acesse a <a href="login.html" class="text-light">Área Admin</a> para gerenciar o CRUD.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para buscar e exibir os livros -->
+    <script>
+        const API_URL = 'http://localhost:3000/api/livros';
+        const livrosContainer = document.getElementById('livros-container');
+        const loadingMessage = document.getElementById('loading-message');
+
+        async function carregarLivrosPublicos() {
+            try {
+                const response = await fetch(API_URL);
+                const livros = await response.json();
+                
+                livrosContainer.innerHTML = ''; 
+
+                if (livros.length === 0) {
+                    livrosContainer.innerHTML = '<p class="text-center col-12">Nenhum livro cadastrado no momento. Seja o primeiro a adicionar!</p>';
+                    return;
+                }
+
+                livros.forEach(livro => {
+                    const card = document.createElement('div');
+                    card.className = 'col';
+                    card.innerHTML = `
+                        <div class="card shadow-sm book-card">
+                            <div class="card-body">
+                                <h5 class="card-title">${livro.titulo}</h5>
+                                <p class="card-text-author">${livro.autor}</p>
+                                <p class="card-text">${livro.sinopse ? livro.sinopse.substring(0, 150) + '...' : 'Sem sinopse.'}</p>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item"><strong>Ano:</strong> ${livro.ano_publicacao || 'N/A'}</li>
+                                    <li class="list-group-item"><strong>Gênero:</strong> ${livro.genero || 'N/A'}</li>
+                                </ul>
+                                <a href="#" class="btn btn-sm btn-outline-primary mt-3">Ver Detalhes</a>
+                            </div>
+                        </div>
+                    `;
+                    livrosContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Erro ao carregar livros para o público:', error);
+                livrosContainer.innerHTML = '<p class="text-center col-12 text-danger">Falha ao carregar o catálogo. Verifique o Back-End (node server.js).</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarLivrosPublicos);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
